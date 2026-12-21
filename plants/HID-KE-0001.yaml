@@ -12,6 +12,13 @@ taxonomy:
 
 local_names: []
 
+about:
+  Description: "An evergreen montane tree, usually 10 to 25 m tall, needing a moist climate."
+  Where it grows: "Mountain forests of Africa, including Kenya, and Madagascar."
+  Main threat: "Harvesting of bark for the European medicinal market."
+  Compounds reported in bark: "Ursolic acid, oleanolic acid, beta-sitosterol, ferulic acid, lauric acid and myristic acid, among others."
+about_sources: ["S3", "S4"]
+
 conservation:
   status: "IUCN: Vulnerable; CITES: Appendix II"
   source: "https://cites.org/sites/default/files/ndf_material/Prunus%20africana%20NDF%20Uganda%202023_0.pdf"
@@ -29,14 +36,38 @@ research:
     finding: "Reduced fever, swelling and pain responses in animal tests."
     source: "S2"
 
+  - plant_part: "bark"
+    preparation: "ethanol extract"
+    study_type: "cell"
+    finding: "Slowed growth of human prostate cancer cell lines. This is not evidence that it treats cancer in people."
+    source: "S3"
+
+  - plant_part: "bark"
+    preparation: "water and ethanol extracts"
+    study_type: "animal"
+    finding: "Lowered blood sugar in diabetic rats. Not shown in people."
+    source: "S3"
+
+  - plant_part: "bark"
+    preparation: "methanol extract"
+    study_type: "cell"
+    finding: "Acted against skin fungi in laboratory tests."
+    source: "S3"
+
+  - plant_part: "leaf and bark"
+    preparation: "methanol extracts"
+    study_type: "animal"
+    finding: "Improved performance in mice with chemically induced memory impairment. Not shown in people."
+    source: "S3"
+
 safety:
   - plant_part: "bark"
     preparation: "extract"
     summary: "In short trials in men, side effects were mild and similar to placebo. Long-term safety is not established by this review."
-    known_toxicity: []
+    known_toxicity: ["Mild toxicity in rats given a high dose of water extract for eight weeks"]
     interactions: []
     cautions: []
-    sources: ["S1"]
+    sources: ["S1", "S3"]
 
   - plant_part: "leaf"
     preparation: "water extract"
@@ -53,6 +84,12 @@ sources:
   - key: S2
     citation: "Chumba CI, Bunei KK, Kingori DG, Piero M (2025). Phytochemical analysis, oral toxicity, and in vivo antinociceptive, anti-inflammatory, and antipyretic activities of aqueous leaf extract of Prunus africana."
     link: "https://ir-library.ku.ac.ke/items/edf29447-f98f-4232-9b21-142c346ebedd/full"
+  - key: S3
+    citation: "Ndung'u JK, Nguta JM, Mapenay IM, Moriasi GA (2024). A comprehensive review of ethnomedicinal uses, phytochemistry, pharmacology, and toxicity of Prunus africana. Scientifica."
+    link: "https://doi.org/10.1155/2024/8862996"
+  - key: S4
+    citation: "Non-detriment finding report for Prunus africana trade in Uganda (2023), CITES."
+    link: "https://cites.org/sites/default/files/ndf_material/Prunus%20africana%20NDF%20Uganda%202023_0.pdf"
 
 record:
   author: "JosephOmollo"
