@@ -15,6 +15,10 @@ FUNDING = ("<p><small>Initial and main financier: Ralph Naturals, a herbal produ
            "HERB-ID was started by its founder, Joseph.</small></p>")
 
 
+STUDY = {"lab": "laboratory study", "cell": "test-tube study on cells", "animal": "animal study",
+         "human": "human study", "review": "review of human trials"}
+
+
 def words(value, empty="None recorded"):
     return e(", ".join(value) if value else empty)
 
@@ -41,6 +45,10 @@ def page(rec):
     local = rec.get("local_names") or []
     if local:
         out.append("<p>Local names: " + e(", ".join(f'{n["name"]} ({n["language"]})' for n in local)) + "</p>")
+    if rec.get("about"):
+        out.append("<h2>About the plant</h2>")
+        out += [f"<p><b>{e(k)}:</b> {e(v)}</p>" for k, v in rec["about"].items()]
+        out.append(source_list(rec.get("about_sources", []), sources))
     out.append("<h2>Safety</h2><p>A part not listed here has no information. That does not mean it is safe.</p>")
     for s in rec.get("safety", []):
         out += [f'<h3>{e(s["plant_part"].capitalize())} ({e(s.get("preparation") or "preparation not stated")})</h3>',
@@ -50,7 +58,7 @@ def page(rec):
                 source_list(s.get("sources", []), sources)]
     out.append("<h2>Research</h2>")
     for r in rec.get("research", []):
-        out += [f'<h3>{e(r.get("plant_part", "").capitalize())} ({e(r.get("study_type", ""))} study)</h3>',
+        out += [f'<h3>{e(r.get("plant_part", "").capitalize())} ({e(STUDY.get(r.get("study_type"), "study type not stated"))})</h3>',
                 f'<p>{e(r["finding"])}</p>', source_list([r["source"]], sources)]
     out.append(FUNDING)
     return "\n".join(out)
