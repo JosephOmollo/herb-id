@@ -1,0 +1,43 @@
+# HERB-ID plant record
+# Copy to plants/HID-KE-0001.yaml and fill it in. Leave unknown fields empty; never guess.
+
+id: ""                    # HID-KE-0001 (assigned once, never reused)
+status: draft             # draft | reviewed
+
+taxonomy:
+  scientific_name: ""     # including author
+  family: ""
+  synonyms: []
+  name_checked_against: ""  # e.g. World Flora Online, with date
+
+local_names: []           # published names only
+# - name: ""
+#   language: ""
+#   source: S1
+
+conservation:
+  status: ""              # e.g. IUCN category, CITES listing
+  source: ""
+
+research:                 # one entry per finding
+  - finding: ""           # in your own words
+    study_type: ""        # lab | animal | human | review
+    plant_part: ""
+    source: ""
+
+safety:
+  summary: ""             # "not studied" is different from "safe"
+  known_toxicity: []
+  interactions: []
+  cautions: []            # pregnancy, breastfeeding, children, health conditions
+  sources: []
+
+sources:
+  - key: S1
+    citation: ""
+    link: ""              # DOI where there is one
+
+record:
+  author: ""              # GitHub username
+  reviewer: ""            # must differ from author
+  last_updated: ""        # YYYY-MM-DD
