@@ -1,7 +1,20 @@
 """Make one SVG card for each plant part in every record in plants/."""
-import base64, mimetypes, pathlib, textwrap
+import base64, io, os, pathlib, textwrap
 from xml.sax.saxutils import escape
+import segno
 import yaml
+from PIL import Image, ImageOps
+
+
+def find_photo(plant_id, plant_part):
+    """Photos are named ID__Photographer__Licence.jpg, or ID-part__... for one part."""
+    files = sorted(pathlib.Path("photos").glob("*"))
+    for key in (f"{plant_id}-{plant_part}", plant_id):
+        for f in files:
+            bits = f.stem.split("__")
+            if f.suffix.lower() in (".jpg", ".jpeg", ".png") and len(bits) == 3 and bits[0] == key:
+                return f, f"{bits[1]}, {bits[2]}".replace("_", " ")
+    return None, ""
 
 
 def text(x, y, value, size=14, extra=""):
@@ -18,12 +31,15 @@ def card(rec, part):
     height = y_status + 90
     reviewed = rec.get("status") == "reviewed"
 
-    photo = rec.get("photo") or {}
-    if photo.get("file"):
-        kind = mimetypes.guess_type(photo["file"])[0]
-        data = base64.b64encode(pathlib.Path(photo["file"]).read_bytes()).decode()
-        picture = (f'<image x="440" y="112" width="164" height="150" href="data:{kind};base64,{data}"/>'
-                   + text(440, 278, photo.get("credit", ""), 10, 'fill="#555"'))
+    photo, credit = find_photo(rec["id"], part["plant_part"])
+    if photo:
+        img = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
+        img.thumbnail((492, 450))
+        buf = io.BytesIO()
+        img.save(buf, "JPEG", quality=82)  # re-saving drops location data from the card
+        data = base64.b64encode(buf.getvalue()).decode()
+        picture = (f'<image x="440" y="112" width="164" height="150" href="data:image/jpeg;base64,{data}"/>'
+                   + text(604, 278, credit, 10, 'text-anchor="end" fill="#555"'))
     else:
         picture = ('<rect x="440" y="112" width="164" height="150" rx="10" fill="#e6e9df"/>'
                    + text(522, 192, "Plant photo", 14, 'text-anchor="middle" fill="#555"'))
@@ -46,8 +62,15 @@ def card(rec, part):
         text(36, y_status + 16, rec["conservation"].get("status") or "Conservation status not recorded", 14),
         text(36, y_status + 40, "Reviewed" if reviewed else "Draft: not reviewed", 14, 'font-weight="bold"'),
         text(36, y_status + 70, "A reference number, not an approval. Not medical advice.", 12, 'fill="#555"'),
-        "</svg>",
     ]
+    repo = os.environ.get("GITHUB_REPOSITORY")  # set automatically by GitHub Actions
+    if repo:
+        owner, name = repo.split("/")
+        url = f'https://{owner.lower()}.github.io/{name}/{rec["id"]}.html'
+        qr = segno.make(url).svg_data_uri(scale=4, light="#fff")
+        out.append(f'<image x="504" y="{y_status - 30}" width="100" height="100" href="{qr}"/>')
+        out.append(text(554, y_status + 84, "Scan for full record", 11, 'text-anchor="middle" fill="#555"'))
+    out.append("</svg>")
     return "\n".join(out)
 
 
