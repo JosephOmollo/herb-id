@@ -1,5 +1,5 @@
 # HERB-ID plant record
-# Copy to plants/HID-KE-0001.yaml and fill it in. Leave unknown fields empty; never guess.
+# One entry per plant part and preparation. A part with no entry means no information, not safety.
 
 id: "HID-KE-0001"
 status: draft
@@ -17,25 +17,44 @@ conservation:
   source: "https://cites.org/sites/default/files/ndf_material/Prunus%20africana%20NDF%20Uganda%202023_0.pdf"
 
 research:
-  - finding: "Bark extract moderately improved urinary symptoms of benign prostatic hyperplasia compared with placebo. Trials were small, short and used varied preparations."
+  - plant_part: "bark"
+    preparation: "extract"
     study_type: "review"
-    plant_part: "bark"
+    finding: "Moderately improved urinary symptoms of benign prostatic hyperplasia compared with placebo. Trials were small, short and used varied preparations."
     source: "S1"
 
+  - plant_part: "leaf"
+    preparation: "water extract"
+    study_type: "animal"
+    finding: "Reduced fever, swelling and pain responses in animal tests."
+    source: "S2"
+
 safety:
-  summary: "In short trials of bark extract in men, side effects were mild and similar to placebo. Long-term safety is not established by this review."
-  known_toxicity: []
-  interactions: []
-  cautions: []
-  sources: ["S1"]
+  - plant_part: "bark"
+    preparation: "extract"
+    summary: "In short trials in men, side effects were mild and similar to placebo. Long-term safety is not established by this review."
+    known_toxicity: []
+    interactions: []
+    cautions: []
+    sources: ["S1"]
+
+  - plant_part: "leaf"
+    preparation: "water extract"
+    summary: "Liver damage reported at higher doses in a 28-day rat study. No human safety data recorded."
+    known_toxicity: ["Liver damage in rats"]
+    interactions: []
+    cautions: []
+    sources: ["S2"]
 
 sources:
   - key: S1
     citation: "Wilt TJ, Ishani A. Pygeum africanum for benign prostatic hyperplasia. Cochrane Database of Systematic Reviews, CD001044."
     link: "https://doi.org/10.1002/14651858.CD001044"
+  - key: S2
+    citation: "Chumba CI, Bunei KK, Kingori DG, Piero M (2025). Phytochemical analysis, oral toxicity, and in vivo antinociceptive, anti-inflammatory, and antipyretic activities of aqueous leaf extract of Prunus africana."
+    link: "https://ir-library.ku.ac.ke/items/edf29447-f98f-4232-9b21-142c346ebedd/full"
 
 record:
   author: "JosephOmollo"
   reviewer: ""
-  last_updated: "2026-12-21"
-
+  last_updated: "2026-12-22"
