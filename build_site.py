@@ -74,7 +74,8 @@ def page(rec):
                 source_list(s.get("sources", []), sources), "</div>"]
     out.append("<h2>Research</h2>")
     for r in rec.get("research", []):
-        out += ['<div class="entry">', f'<h3>{e(r.get("plant_part", "").capitalize())} ({e(STUDY.get(r.get("study_type"), "study type not stated"))})</h3>',
+        out += ['<div class="entry">', f'<h3>{e(r.get("plant_part", "").capitalize())} ({e(r.get("preparation") or "preparation not stated")})</h3>',
+                f'<p><small>{e(STUDY.get(r.get("study_type"), "study type not stated").capitalize())}</small></p>',
                 f'<p>{e(r["finding"])}</p>', source_list([r["source"]], sources), "</div>"]
     images = sorted(pathlib.Path("cards").glob(f'{rec["id"]}-*.svg'))
     if images:
