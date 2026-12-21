@@ -5,11 +5,26 @@ import yaml
 
 HEAD = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><style>
-:root{{color-scheme:light dark}}
-body{{font:17px/1.6 system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem;overflow-wrap:anywhere}}
-.note{{border-left:4px solid #c27c00;padding-left:.8rem}}
-</style><body>"""
+<title>{title}</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400;0,700;1,700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{{color-scheme:light dark;--bg:#f6f8f3;--ink:#1d2a22;--leaf:#17472f;--head:#17472f;--line:#c9d4c4;--box:#fff;--bark:#9a4a20}}
+@media(prefers-color-scheme:dark){{:root{{--bg:#101a14;--ink:#e4ede5;--leaf:#8fd0a8;--head:#0b2c1c;--line:#2f4437;--box:#17251c;--bark:#e59a6c}}}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-wrap:anywhere}}
+header{{background:var(--head);color:#fff;padding:1rem}}
+header a{{color:#fff;font:700 1.4rem Literata,serif;text-decoration:none;display:block;max-width:44rem;margin:auto}}
+main{{max-width:44rem;margin:auto;padding:1rem}}
+h1,h2,h3{{font-family:Literata,serif;line-height:1.25}}
+h1{{font-size:2.3rem;margin:1.2rem 0 .3rem;color:var(--leaf)}}
+h2{{margin-top:2.5rem;border-bottom:3px double var(--line);color:var(--leaf)}}
+h3{{font-size:1.1rem;margin:0}}
+a{{color:var(--leaf)}}
+.entry{{background:var(--box);border:1px solid var(--line);padding:1rem;margin:1rem 0}}
+.warn{{border-left:6px solid var(--bark)}}
+.note{{border:2px solid var(--bark);padding:.6rem 1rem}}
+img{{max-width:100%;height:auto;margin:.5rem 0}}
+li{{margin:.6rem 0;font-size:1.15rem}}
+</style><body><header><a href="index.html">HERB-ID</a></header><main>"""
 NOTE = '<p class="note">Not medical advice. An ID is a reference number, not an approval.</p>'
 FUNDING = ("<p><small>Initial and main financier: Ralph Naturals, a herbal products business. "
            "HERB-ID was started by its founder, Joseph.</small></p>")
@@ -51,15 +66,22 @@ def page(rec):
         out.append(source_list(rec.get("about_sources", []), sources))
     out.append("<h2>Safety</h2><p>A part not listed here has no information. That does not mean it is safe.</p>")
     for s in rec.get("safety", []):
-        out += [f'<h3>{e(s["plant_part"].capitalize())} ({e(s.get("preparation") or "preparation not stated")})</h3>',
+        out += ['<div class="entry warn">' if s.get("known_toxicity") else '<div class="entry">',
+                f'<h3>{e(s["plant_part"].capitalize())} ({e(s.get("preparation") or "preparation not stated")})</h3>',
                 f'<p>{e(s.get("summary") or "Not recorded")}</p>',
                 f'<p>Toxicity: {words(s.get("known_toxicity"))}<br>Interactions: {words(s.get("interactions"))}'
                 f'<br>Cautions: {words(s.get("cautions"))}</p>',
-                source_list(s.get("sources", []), sources)]
+                source_list(s.get("sources", []), sources), "</div>"]
     out.append("<h2>Research</h2>")
     for r in rec.get("research", []):
-        out += [f'<h3>{e(r.get("plant_part", "").capitalize())} ({e(STUDY.get(r.get("study_type"), "study type not stated"))})</h3>',
-                f'<p>{e(r["finding"])}</p>', source_list([r["source"]], sources)]
+        out += ['<div class="entry">', f'<h3>{e(r.get("plant_part", "").capitalize())} ({e(STUDY.get(r.get("study_type"), "study type not stated"))})</h3>',
+                f'<p>{e(r["finding"])}</p>', source_list([r["source"]], sources), "</div>"]
+    images = sorted(pathlib.Path("cards").glob(f'{rec["id"]}-*.svg'))
+    if images:
+        out.append("<h2>ID cards</h2>")
+        for img in images:
+            (site / img.name).write_bytes(img.read_bytes())
+            out.append(f'<img src="{e(img.name)}" alt="ID card for {e(img.stem)}">')
     out.append(FUNDING)
     return "\n".join(out)
 
