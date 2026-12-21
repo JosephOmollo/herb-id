@@ -1,19 +1,23 @@
 name: Build ID cards
 on:
   push:
-    paths: ["plants/**", "build_cards.py"]
+    paths: ["plants/**", "photos/**", "build_cards.py", "build_site.py"]
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 jobs:
   cards:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml==6.0.2
+      - run: pip install pyyaml==6.0.2 pillow==11.0.0 segno==1.6.1
       - run: python build_cards.py
       - run: |
           git config user.name "github-actions[bot]"
@@ -21,3 +25,8 @@ jobs:
           git add cards
           git diff --cached --quiet || git commit -m "Update ID cards"
           git push
+      - run: python build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
