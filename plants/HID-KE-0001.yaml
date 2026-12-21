@@ -25,7 +25,7 @@ conservation:
 
 research:
   - plant_part: "bark"
-    preparation: "extract"
+    preparation: "extract used in clinical trials"
     study_type: "review"
     finding: "Moderately improved urinary symptoms of benign prostatic hyperplasia compared with placebo. Trials were small, short and used varied preparations."
     source: "S1"
@@ -62,12 +62,20 @@ research:
 
 safety:
   - plant_part: "bark"
-    preparation: "extract"
+    preparation: "extract used in clinical trials"
     summary: "In short trials in men, side effects were mild and similar to placebo. Long-term safety is not established by this review."
-    known_toxicity: ["Mild toxicity in rats given a high dose of water extract for eight weeks"]
+    known_toxicity: []
     interactions: []
     cautions: []
-    sources: ["S1", "S3"]
+    sources: ["S1"]
+
+  - plant_part: "bark"
+    preparation: "water extract"
+    summary: "Mild toxicity in rats after eight weeks at a high dose. A mouse study using the same dose reported no adverse effects. No human data recorded for this preparation."
+    known_toxicity: ["Mild toxicity in rats"]
+    interactions: []
+    cautions: []
+    sources: ["S3"]
 
   - plant_part: "leaf"
     preparation: "water extract"
@@ -92,6 +100,6 @@ sources:
     link: "https://cites.org/sites/default/files/ndf_material/Prunus%20africana%20NDF%20Uganda%202023_0.pdf"
 
 record:
-  author: "JosephOmollo"
+  author: "your-github-username"
   reviewer: ""
   last_updated: "2026-12-22"
