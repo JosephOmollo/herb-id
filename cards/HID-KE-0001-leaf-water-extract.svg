@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="Arial, sans-serif" fill="#222">
+<rect width="640" height="420" rx="20" fill="#f7f5ee"/>
+<path d="M0 20a20 20 0 0 1 20-20h600a20 20 0 0 1 20 20v70H0z" fill="#1f4d36"/>
+<text x="36" y="56" font-size="30" font-weight="bold" fill="#fff">HERB-ID</text>
+<text x="36" y="145" font-size="44" font-weight="bold" font-family="Courier New, monospace" fill="#1f4d36">HID-KE-0001</text>
+<text x="36" y="190" font-size="28" font-style="italic">Prunus africana</text>
+<text x="36" y="214" font-size="15" fill="#555">(Hook.f.) Kalkman · Rosaceae</text>
+<rect x="440" y="112" width="164" height="150" rx="10" fill="#e6e9df"/><text x="522" y="192" font-size="14" text-anchor="middle" fill="#555">Plant photo</text>
+<text x="36" y="254" font-size="20" font-weight="bold">Leaf · water extract</text>
+<text x="36" y="278" font-size="13" fill="#8a4b00" font-weight="bold">Safety</text>
+<text x="36" y="298" font-size="14" >Liver damage reported at higher doses in a 28-day</text>
+<text x="36" y="318" font-size="14" >rat study. No human safety data recorded.</text>
+<text x="36" y="346" font-size="14" >IUCN: Vulnerable; CITES: Appendix II</text>
+<text x="36" y="370" font-size="14" font-weight="bold">Draft: not reviewed</text>
+<text x="36" y="400" font-size="12" fill="#555">A reference number, not an approval. Not medical advice.</text>
+</svg>
